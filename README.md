@@ -1,0 +1,27 @@
+# Binary subarrays in cyclic difference schemes: Conjecture 2.16 of Niu, Lei and Tian
+
+Lean 4 proof by Matthew Fong (Tonbridge School, Tonbridge, UK), December 2026.
+
+**Source.** X. Niu, J. Lei and Z. Tian, *New results on nested orthogonal arrays*, [arXiv:2612.25934](https://arxiv.org/abs/2612.25934), Conjecture 2.16.
+
+The conjecture: for every odd s ≥ 5 there is a D₃(s², 4, s) whose development contains an OA(8, 4, 2, 3), giving an optimal NOA((s³, 8), 4, (s, 2), 3). The note proves it for all odd s ≥ 5. `P044B.main_theorem` is the Lean-checked part: the conjecture for every odd s with 5 ≤ s ≤ 73, with explicit certificates for every order (an orthomorphism of ℤ/s whose square has a 2×2 subsquare for 7 ≤ s ≤ 73, and an explicit Latin square for s = 5). **Scope:** the case s ≥ 75 is proved in the note using Simpson's theorem on Langford sequences and is not formalised.
+
+## What is checked
+
+Every push runs [`.github/workflows/lean.yml`](.github/workflows/lean.yml), which builds `Problems/P044B.lean` against a pinned Mathlib, confirms that the files contain no `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `unsafe` or `opaque`, checks that `P044B.main_theorem` use only `propext`, `Classical.choice` and `Quot.sound`, and re-checks the compiled proofs with `leanchecker`.
+
+## Build it yourself
+
+```bash
+git clone https://github.com/matthewfongappdev-lgtm/nested-oa-binary-subarrays
+cd nested-oa-binary-subarrays
+lake exe cache get
+lake build
+bash scripts/check.sh
+```
+
+Lean `v4.37.0-rc2`, Mathlib commit `bdc725ffaa1df8a7d6e06c6ea92c75b5b98ffe96`.
+
+## How the result was found
+
+The result was found with an automated pipeline in which large language models (OpenAI GPT and Anthropic Claude models) proposed problems, wrote proofs, reviewed each other's work and produced this Lean formalisation. The author designed the pipeline, selected the problems and made all judgement calls. No result relies on trusting a model: the theorems are machine-checked.
