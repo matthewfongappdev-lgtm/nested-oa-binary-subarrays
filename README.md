@@ -1,6 +1,6 @@
 # Binary subarrays in cyclic difference schemes: Conjecture 2.16 of Niu, Lei and Tian
 
-Lean 4 proof by Matthew Fong (Tonbridge School, Tonbridge, UK), December 2026.
+Note: [PDF](paper/Fong-NLT-Conjecture-2.16.pdf). Lean 4 proof by Matthew Fong (Tonbridge School, Tonbridge, UK), December 2026.
 
 **Source.** X. Niu, J. Lei and Z. Tian, *New results on nested orthogonal arrays*, [arXiv:2612.25934](https://arxiv.org/abs/2612.25934), Conjecture 2.16.
 
