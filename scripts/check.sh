@@ -18,8 +18,8 @@ allowed='^(propext|Classical\.choice|Quot\.sound)$'
 bad=$(echo "$out" | grep -o "depends on axioms: \[[^]]*\]" \
       | sed -E 's/.*\[(.*)\]/\1/' | tr ',' '\n' | sed 's/ //g' | grep -vE "$allowed" | grep -v '^$' || true)
 n=$(echo "$out" | grep -c "depends on axioms" || true)
-if [ "$n" -ne 1 ]; then
-  echo "FAIL: expected axiom reports for 1 theorems, got $n"
+if [ "$n" -ne 2 ]; then
+  echo "FAIL: expected axiom reports for 2 theorems, got $n"
   exit 1
 fi
 if [ -n "$bad" ]; then
@@ -30,7 +30,7 @@ echo "   only propext, Classical.choice and Quot.sound"
 
 echo "3. Re-checking the compiled proofs with leanchecker"
 checker="$(dirname "$(elan which lean)")/leanchecker"
-for m in Problems.P044B; do
+for m in Problems.P044B Problems.P044; do
   lake env "$checker" "$m"
   echo "   $m: ok"
 done
