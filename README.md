@@ -1,13 +1,14 @@
 # Binary subarrays in cyclic difference schemes: Conjecture 2.16 of Niu, Lei and Tian
 
-Zenodo: [doi.org/10.5281/zenodo.25423830](https://doi.org/10.5281/zenodo.25423830). Note: [PDF](paper/Fong-NLT-Conjecture-2.16.pdf). Lean 4 proof by Matthew Fong (Tonbridge School, Tonbridge, UK), December 2026.
+Zenodo: [doi.org/10.5281/zenodo.25423830](https://doi.org/10.5281/zenodo.25423830). Note (version 2): [PDF](paper/Fong-NLT-Conjecture-2.16.pdf), [LaTeX source](paper/Fong-NLT-Conjecture-2.16.tex). Lean 4 proof by Matthew Fong (Tonbridge School, Tonbridge, UK), December 2026.
 
 **Source.** X. Niu, J. Lei and Z. Tian, *New results on nested orthogonal arrays*, [arXiv:2612.25934](https://arxiv.org/abs/2612.25934), Conjecture 2.16.
 
 The conjecture: for every odd s ≥ 5 there is a D₃(s², 4, s) whose development contains an OA(8, 4, 2, 3), giving an optimal NOA((s³, 8), 4, (s, 2), 3). `P044.main_theorem` proves it in Lean for every odd s ≥ 5.
 
 - For 5 ≤ s ≤ 73 it uses `P044B.main_theorem`, which has explicit certificates for every order.
-- For s ≥ 75 it builds the required orthomorphism of ℤ/s from explicit reflections of intervals. The note proves this range differently, using Simpson's theorem on Langford sequences. The note was written before the general Lean proof and describes only the range up to 73 as formalised.
+- For s ≥ 75 it builds the required orthomorphism of ℤ/s by reversing and swapping eight intervals.
+- The note uses the same interval construction for every odd s ≥ 5 except 5, 7, 9, 13, 21 and 29, and lists those six orders separately. `python3 paper/check_tables.py` checks every table in the note for all orders up to 900.
 - The two symbols of the OA(8, 4, 2, 3) may differ from column to column, as the conjecture allows.
 
 ## Related work

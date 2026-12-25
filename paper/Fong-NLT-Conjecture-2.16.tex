@@ -1,0 +1,296 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amssymb,mathtools,booktabs,enumitem}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,capitalise,noabbrev]{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb{Z}}
+\DeclareMathOperator{\OA}{OA}
+\DeclareMathOperator{\NOA}{NOA}
+\hypersetup{pdftitle={Binary subarrays in cyclic difference schemes},pdfauthor={Yik Chun (Matthew) Fong}}
+
+\title[Binary subarrays in cyclic difference schemes]{Binary subarrays in cyclic difference schemes:\\ a proof of Conjecture 2.16 of Niu, Lei and Tian}
+\author{Yik Chun (Matthew) Fong}
+\address{Tonbridge School, Tonbridge, United Kingdom}
+\date{25 December 2026. Version 2}
+\subjclass[2020]{05B15, 05B10}
+\keywords{nested orthogonal array, difference scheme, orthomorphism, Latin square, formal proof}
+
+\begin{document}
+\begin{abstract}
+Niu, Lei and Tian conjectured that for every odd $s\ge5$ there is a difference scheme $D_3(s^2,4,s)$ whose development
+contains an $\OA(8,4,2,3)$, so that an optimal nested orthogonal array $\NOA((s^3,8),4,(s,2),3)$ exists. We prove this with
+schemes over the cyclic group $\Z/s$. The proof is explicit: it needs a permutation $f$ of $\Z/s$ for which $f(t)-t$ is also a
+permutation and whose Latin square $x+f(y-x)$ contains a $2\times2$ subsquare. We build $f$ by reversing and swapping eight
+intervals. The theorem has been checked in the Lean proof assistant for every odd $s\ge5$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+An \emph{orthogonal array} $\OA(n,4,s,3)$ is an $n\times4$ array on $s$ symbols in which every three columns contain each
+ordered triple of symbols equally often. A \emph{nested} orthogonal array is a large orthogonal array that contains a smaller one
+on fewer symbols. Niu, Lei and Tian \cite{NLT} study when such arrays exist, and build them from difference schemes. This note
+concerns the following conjecture of theirs.
+
+Let $G=\Z/s$. We call an $s^2\times4$ array over $G$ a $D_3(s^2,4,s)$ if, for any three of its columns, the differences
+$(b-a,\,c-a)$ of the projected rows $(a,b,c)$ run over $G^2$ exactly once. Its \emph{development} is the array of $s^3$ rows
+obtained by adding each element of $G$ in turn to every entry. The development is an $\OA(s^3,4,s,3)$ in which every triple
+occurs exactly once. We say that the development \emph{contains an} $\OA(8,4,2,3)$ if it has eight rows that use only two symbols in
+each column and in which, after those symbols are renamed $0$ and $1$, every three columns show all eight binary triples. The two
+symbols may differ from column to column.
+
+\begin{theorem}[{\cite[Conjecture 2.16]{NLT}}]\label{thm:main}
+For every odd $s\ge5$ there is a $D_3(s^2,4,s)$ over $\Z/s$ whose development contains an $\OA(8,4,2,3)$. Consequently an optimal
+$\NOA((s^3,8),4,(s,2),3)$ exists.
+\end{theorem}
+
+Optimality is immediate: in an array of strength three on $s$ symbols each of the $s^3$ triples occurs equally often, so the number of
+rows is a positive multiple of $s^3$.
+
+\subsection*{Outline}
+\Cref{sec:reduction} reduces the theorem to finding a permutation $f$ of $\Z/s$ with two properties. \Cref{sec:blocks} constructs $f$
+for every odd $s\ge5$ except $5,7,9,13,21$ and $29$, and \cref{sec:small} treats those six orders. The construction is a variant of a
+standard idea: a pairing of the elements of $\Z/s$ whose differences are all distinct (a \emph{starter}) gives such an $f$, and we
+choose the pairing so that a $2\times2$ subsquare appears.
+
+\subsection*{Changes from version 1}
+Version 1 of this note proved the case $s\ge75$ with a theorem of Simpson on Langford sequences, and only the orders $5\le s\le73$ had been
+checked in Lean. The new construction is self-contained and covers almost all orders at once, and the Lean proof now covers every odd
+$s\ge5$. The hypothesis of \cref{lem:normal} has also been corrected.
+
+\subsection*{Related work}
+The Omega Institute's \texttt{trureturing} project has announced a proof of the same conjecture \cite{Omega}. We have not seen that
+proof, and we make no claim of priority.
+
+\section{Reduction to a permutation}\label{sec:reduction}
+
+\begin{lemma}\label{lem:normal}
+Let $R\subseteq G^4$ be closed under adding a constant to all four coordinates. Suppose that for any three of the four coordinates, every
+choice of values in $G$ for those three is completed by exactly one row of $R$. Then the rows of $R$ with first entry $0$ form a
+$D_3(s^2,4,s)$ whose development is $R$.
+\end{lemma}
+
+\begin{proof}
+Call two rows equivalent if they differ by a constant. Each class has $s$ rows, and exactly one of them has first entry $0$. So the
+development of the rows with first entry $0$ is $R$. By hypothesis $|R|=s^3$, so there are $s^2$ classes.
+
+Fix three columns. Projection to them is a bijection $R\to G^3$ which commutes with adding constants, so it matches the classes in $R$ with
+the classes in $G^3$. A class in $G^3$ is determined by the pair $(b-a,c-a)$ of any of its members $(a,b,c)$, and every pair in $G^2$ arises.
+Hence the $s^2$ chosen rows give each pair exactly once.
+\end{proof}
+
+\begin{lemma}\label{lem:square}
+Let $f$ be a permutation of $G$ such that $t\mapsto f(t)-t$ is also a permutation. Suppose there are $a,b,c\in G$ with $a\ne0$, $b\ne c$ and
+\begin{equation}\label{eq:sub}
+f(b)=a+f(c-a),\qquad f(c)=a+f(b-a).
+\end{equation}
+Then \cref{thm:main} holds for $s$.
+\end{lemma}
+
+\begin{proof}
+Put $F(x,y)=x+f(y-x)$. For fixed $x$, the map $y\mapsto F(x,y)$ is a permutation because $f$ is. For fixed $y$, write $t=y-x$; then
+$F(x,y)=y+(f(t)-t)$, so $x\mapsto F(x,y)$ is a permutation too. In other words, $F$ is a Latin square. Let
+\[
+R=\{(x,y,z,w)\in G^4:F(x,y)=F(z,w)\}.
+\]
+Given any three of $x,y,z,w$, the equation has exactly one solution for the fourth. Also $F(x+g,y+g)=F(x,y)+g$, so $R$ is closed under
+adding constants. By \cref{lem:normal}, $R$ is the development of a $D_3(s^2,4,s)$.
+
+It remains to find the eight rows. The equations \eqref{eq:sub} say that
+\[
+F(0,b)=F(a,c)=u,\qquad F(0,c)=F(a,b)=v,
+\]
+where $u=f(b)$ and $v=f(c)$ are different. Allow the symbols $0,a$ in columns one and three and the symbols $b,c$ in columns two and four, and
+rename each pair $0,1$ in this order. For $x\in\{0,a\}$ and $y\in\{b,c\}$, the value $F(x,y)$ is $u$ if the two new names are equal and $v$ if they are
+not. So a row on these symbols lies in $R$ exactly when the sum of its four new names is even. There are eight such rows, and any three of
+their entries are arbitrary and determine the fourth. They form an $\OA(8,4,2,3)$.
+\end{proof}
+
+\begin{remark}
+No affine map $f(t)=\kappa t+\lambda$ satisfies \eqref{eq:sub}. Subtracting the two equations gives $2\kappa(b-c)=0$, and $2$ and $\kappa$ are invertible,
+so $b=c$.
+\end{remark}
+
+\section{Swapping eight intervals}\label{sec:blocks}
+
+\begin{proposition}\label{prop:blocks}
+Let $s=8k+\rho$, where either $\rho\in\{3,7,9\}$ and $k\ge1$, or $\rho=13$ and $k\ge3$. Then there are $f,a,b,c$ as in \cref{lem:square}.
+\end{proposition}
+
+These values of $s$ are all the odd integers $s\ge5$ except $5,7,9,13,21$ and $29$.
+
+\subsection*{The construction}
+We represent $\Z/s$ by $0,1,\dots,s-1$. Take eight disjoint intervals $I_0,\dots,I_7$ of length $k$, starting at the points
+$\alpha_0,\dots,\alpha_7$ given in \cref{tab:data}. We define $f$ by swapping
+\[
+I_0\leftrightarrow I_1,\qquad I_2\leftrightarrow I_7,\qquad I_3\leftrightarrow I_6,\qquad I_4\leftrightarrow I_5,
+\]
+in each case reversing the order: if $I_i\leftrightarrow I_j$, then
+\begin{equation}\label{eq:rev}
+f(\alpha_i+n)=\alpha_j+k-1-n,\qquad f(\alpha_j+k-1-n)=\alpha_i+n\qquad(0\le n<k).
+\end{equation}
+The $\rho$ points outside the intervals consist of the extra pairs in the table, whose members $f$ also swaps, and one point fixed by $f$. So $f$
+is a permutation with $f(f(t))=t$.
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}cllcl@{}}
+\toprule
+$\rho$ & $\alpha_0,\dots,\alpha_7$ & extra pairs & fixed & $(a,b,c)$\\
+\midrule
+$3$ & $0,\,k,\,2k,\,3k,\,4k,\,5k{+}1,\,6k{+}2,\,7k{+}2$ & $\{6k{+}1,8k{+}2\}$ & $5k$ & $(2k{+}1,\,2k,\,6k{+}1)$\\
+\addlinespace
+$7$ & $0,\,k,\,2k,\,3k{+}1,\,4k{+}2,\,5k{+}3,\,6k{+}3,\,7k{+}6$ & $\{3k,7k{+}4\},\ \{4k{+}1,8k{+}6\},$ & $7k{+}5$ & $(2k{+}1,\,3k,\,7k{+}2)$\\
+& & $\{5k{+}2,7k{+}3\}$\\
+\addlinespace
+$9$ & $0,\,k,\,2k,\,3k,\,4k,\,5k{+}3,\,6k{+}6,\,7k{+}6$ & $\{6k{+}3,8k{+}8\},\ \{6k{+}4,8k{+}7\},$ & $5k{+}1$ & $(2k{+}3,\,2k,\,6k{+}3)$\\
+& & $\{6k{+}5,8k{+}6\},\ \{5k,5k{+}2\}$\\
+\addlinespace
+$13$ & $0,\,k,\,2k,\,3k{+}2,\,4k{+}3,\,5k{+}6,\,6k{+}9,\,7k{+}9$ & $\{4k{+}2,8k{+}10\},\ \{6k{+}6,8k{+}12\},$ & $3k$ & $(k{+}1,\,k{-}3,\,3k{-}1)$\\
+& & $\{6k{+}7,8k{+}11\},\ \{3k{+}1,5k{+}4\},$\\
+& & $\{6k{+}8,8k{+}9\},\ \{5k{+}3,5k{+}5\}$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The construction for $s=8k+\rho$.}\label{tab:data}
+\end{table}
+
+\begin{example}
+Let $k=1$ and $\rho=3$, so $s=11$. The intervals are the single points $0,1,2,3,4,6,8,9$, and $f$ swaps the pairs
+\[
+\{0,1\},\ \{2,9\},\ \{3,8\},\ \{4,6\},\ \{7,10\}
+\]
+and fixes $5$. The differences within the pairs are $1,7,5,2,3$, that is, $\pm1,\pm4,\pm5,\pm2,\pm3$ modulo $11$. Here $(a,b,c)=(3,2,7)$, and
+\eqref{eq:sub} reads $f(2)=9=3+f(4)$ and $f(7)=10=3+f(-1)$.
+\end{example}
+
+\subsection*{Why $f(t)-t$ is a permutation}
+At the fixed point $f(t)-t=0$. A swapped pair $\{x,y\}$ contributes the two values $\pm(y-x)$. There are $(s-1)/2$ pairs, so we must show that their
+differences, up to sign, are all the nonzero classes $\pm d$ of $\Z/s$. Since $s$ is odd, exactly one of $d$ and $s-d$ is odd for $1\le d\le s-1$. So every class
+$\pm d\neq0$ has exactly one representative among the odd numbers
+\[
+1,3,5,\dots,s-2,
+\]
+which we call its \emph{odd representative}. We show that the odd representatives of the pairs are exactly these numbers.
+
+By \eqref{eq:rev}, swapping $I_i$ and $I_j$, where $\alpha_i<\alpha_j$, gives the differences
+\[
+(\alpha_j-\alpha_i)+(k-1)-2n\qquad(0\le n<k),
+\]
+which increase in steps of $2$ from $(\alpha_j-\alpha_i)-(k-1)$ to $(\alpha_j-\alpha_i)+(k-1)$. They all have the same parity. If they are even, we replace each
+$d$ by $s-d$. \Cref{tab:diff} lists the odd representatives that result, where $[x,y]$ means the odd numbers from $x$ to $y$.
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}cccccl@{}}
+\toprule
+$\rho$ & $I_0\leftrightarrow I_1$ & $I_2\leftrightarrow I_7$ & $I_3\leftrightarrow I_6$ & $I_4\leftrightarrow I_5$ & extra pairs, in the order of \cref{tab:data}\\
+\midrule
+$3$ & $[1,2k{-}1]$ & $[4k{+}3,6k{+}1]$ & $[2k{+}3,4k{+}1]$ & $[6k{+}3,8k{+}1]$ & $2k{+}1$\\
+$7$ & $[1,2k{-}1]$ & $[4k{+}7,6k{+}5]$ & $[2k{+}3,4k{+}1]$ & $[6k{+}7,8k{+}5]$ & $4k{+}3,\ 4k{+}5,\ 2k{+}1$\\
+$9$ & $[1,2k{-}1]$ & $[4k{+}7,6k{+}5]$ & $[2k{+}7,4k{+}5]$ & $[6k{+}7,8k{+}5]$ & $2k{+}5,\ 2k{+}3,\ 2k{+}1,\ 8k{+}7$\\
+$13$ & $[1,2k{-}1]$ & $[2k{+}5,4k{+}3]$ & $[4k{+}7,6k{+}5]$ & $[6k{+}11,8k{+}9]$ & $4k{+}5,\ 6k{+}7,\ 6k{+}9,\ 2k{+}3,\ 2k{+}1,\ 8k{+}11$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Odd representatives of the differences.}\label{tab:diff}
+\end{table}
+
+For example, let $\rho=3$. For $I_2\leftrightarrow I_7$ we have $\alpha_7-\alpha_2=5k+2$, so the differences run from $4k+3$ to $6k+1$ and are odd. For
+$I_4\leftrightarrow I_5$ we have $\alpha_5-\alpha_4=k+1$, so they run through the even numbers from $2$ to $2k$, and their odd representatives run from
+$s-2k=6k+3$ to $s-2=8k+1$. In each row of \cref{tab:diff} the listed numbers are $1,3,\dots,s-2$, each exactly once. So $t\mapsto f(t)-t$ is a
+permutation.
+
+\subsection*{The subsquare}
+\Cref{tab:sub} gives the four values of $f$ needed in \eqref{eq:sub}. Each is read off from \eqref{eq:rev} or from an extra pair. In every row $f(b)=a+f(c-a)$ and
+$f(c)=a+f(b-a)$ modulo $s$, and clearly $a\ne0$ and $b\ne c$. This proves \cref{prop:blocks}.\qed
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$\rho$ & $a$ & $f(b)$ & $c-a$ & $f(c-a)$ & $f(c)$ & $b-a$ & $f(b-a)$\\
+\midrule
+$3$ & $2k{+}1$ & $8k{+}1$ & $4k$ & $6k$ & $8k{+}2$ & $-1\equiv8k{+}2$ & $6k{+}1$\\
+$7$ & $2k{+}1$ & $7k{+}4$ & $5k{+}1$ & $5k{+}3$ & $3k{+}1$ & $k{-}1$ & $k$\\
+$9$ & $2k{+}3$ & $8k{+}5$ & $4k$ & $6k{+}2$ & $8k{+}8$ & $-3\equiv8k{+}6$ & $6k{+}5$\\
+$13$ & $k{+}1$ & $k{+}2$ & $2k{-}2$ & $1$ & $7k{+}9$ & $-4\equiv8k{+}9$ & $6k{+}8$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The values in \eqref{eq:sub}.}\label{tab:sub}
+\end{table}
+
+In the last row, $b=k-3$ must lie in $I_0$, which is why we need $k\ge3$ there.
+
+\section{The six remaining orders}\label{sec:small}
+
+\begin{proposition}\label{prop:small}
+\Cref{thm:main} holds for $s\in\{5,7,9,13,21,29\}$.
+\end{proposition}
+
+\begin{proof}
+For $s\ne5$ we give $f,a,b,c$ as in \cref{lem:square}. The conditions are finite checks. For $s=7,13,21,29$ let $f$ fix $0$ and swap the following pairs.
+\begin{center}\small
+\begin{tabular}{@{}cll@{}}
+\toprule
+$s$ & pairs swapped by $f$ & $(a,b,c)$\\
+\midrule
+$7$ & $\{1,3\},\{2,6\},\{4,5\}$ & $(1,2,5)$\\
+$13$ & $\{1,2\},\{3,6\},\{4,9\},\{5,12\},\{7,11\},\{8,10\}$ & $(1,4,11)$\\
+$21$ & $\{1,2\},\{3,5\},\{4,7\},\{6,14\},\{8,15\},\{9,20\},\{10,19\},\{11,16\},\{12,18\},\{13,17\}$ & $(1,9,11)$\\
+$29$ & $\{1,2\},\{3,5\},\{4,7\},\{6,10\},\{8,16\},\{9,20\},\{11,21\},\{12,24\},\{13,28\},\{14,27\},$ & $(1,9,26)$\\
+& $\{15,22\},\{17,26\},\{18,23\},\{19,25\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $s=9$ let $(f(0),\dots,f(8))=(0,2,4,7,1,8,5,3,6)$ and $(a,b,c)=(3,1,8)$.
+
+For $s=5$ every $f$ for which $f$ and $f(t)-t$ are permutations is affine, so \cref{lem:square} cannot be used. Instead take the Latin square $L$ on $\Z/5$ whose rows
+are
+\[
+01234,\quad 10342,\quad 24013,\quad 32401,\quad 43120,
+\]
+and the $25$ rows $(0,x,y,L(x,y))$. The rows and columns of $L$ are permutations, and so are the maps $x\mapsto L(x,x+n)-x$ for each $n\in\Z/5$. These facts say
+that the last column together with any two others has the property required of a $D_3(25,4,5)$, and for the first three columns it is clear. A row $(g,x,y,z)$ lies in the
+development exactly when $z=g+L(x-g,y-g)$. For $g,x,y\in\{0,1\}$ this value is $0$ if $g+x+y$ is even and $1$ if it is odd. So the development contains the eight
+binary rows with even sum, which form an $\OA(8,4,2,3)$.
+\end{proof}
+
+\Cref{lem:square,prop:blocks,prop:small} together prove \cref{thm:main}.
+
+\section{Formal verification and the use of AI}
+
+\Cref{thm:main} has been formalised and proved in Lean~4 with the Mathlib library, for every odd $s\ge5$, as \texttt{P044.main\_theorem}. The
+proof depends only on Lean's three standard axioms. The code is at
+\begin{center}
+\url{https://github.com/matthewfongappdev-lgtm/nested-oa-binary-subarrays}
+\end{center}
+The Lean proof follows the same route with one difference. It uses the construction of \cref{sec:blocks} only for $s\ge75$, and for $5\le s\le73$ it checks a stored table
+for each order. The
+Lean file therefore checks the theorem for every order, but it does not check \cref{prop:blocks} for $s<75$ or the permutations listed in \cref{sec:small}. A short
+computer program, included with the code, confirms these and every entry of the tables for all orders up to $900$.
+
+The proof was found by large language models (OpenAI GPT and Anthropic Claude models) working in an automated pipeline that the author designed. The models also wrote
+the Lean code and drafted this note. The author chose the problem and directed the work.
+
+\subsection*{Acknowledgement}
+I thank Xiaodong Niu for reading version 1 and for pointing out that the hypothesis of \cref{lem:normal} was stated too weakly.
+
+\begin{thebibliography}{9}
+\bibitem{NLT} X.~Niu, J.~Lei and Z.~Tian, \emph{New results on nested orthogonal arrays}, 2026.
+\href{https://arxiv.org/abs/2612.25934}{arXiv:2612.25934}.
+\bibitem{Omega} The Omega Institute, \texttt{trureturing}, issue 45240, opened 17 December 2026.
+\url{https://github.com/the-omega-institute/trureturing/issues/45240}.
+\end{thebibliography}
+\end{document}
